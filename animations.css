@@ -1,0 +1,138 @@
+/* animations.css — W3. transform/opacity only (plus the one-off clip on the curtain valance is avoided). */
+.char.idle { animation: char-breathe 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes char-breathe {
+  0%, 100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+  50% { transform: translateY(-1.4%) scale(1.012, 1.016) rotate(.7deg); }
+}
+.char.enter { animation: char-enter .55s cubic-bezier(.2, .8, .3, 1) both; animation-delay: var(--d, 0s); }
+.char.enter::before {
+  content: ''; position: absolute; left: -45%; right: -45%; top: -8%; bottom: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 35%, rgba(255,255,255,.28), rgba(255,255,255,0) 65%);
+  animation: char-spot 1.2s ease-out both; animation-delay: var(--d, 0s);
+}
+@keyframes char-enter { from { opacity: 0; transform: translateY(8%) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes char-spot { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---- fx overlays (all live in #fx-layer) ---- */
+.fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.fx-ink { background: transparent; }
+.fx-ink .ink-back { position: absolute; inset: 0; background: #0b0b0c; opacity: 0; }
+.fx-ink .ink-blob { position: absolute; left: 50%; top: 50%; margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2); width: var(--sz); height: var(--sz);
+  transform: translate(var(--ox, 0px), var(--oy, 0px)) scale(0) rotate(var(--rot, 0deg)); will-change: transform; --ink-color: #0b0b0c; }
+.fx-ink.go .ink-blob { animation: ink-grow .56s cubic-bezier(.15, .75, .25, 1) forwards; animation-delay: var(--dl, 0s); }
+.fx-ink.go .ink-back { animation: ink-back .34s ease-in .3s forwards; }
+.fx-ink.out { animation: fx-out .38s ease-out forwards; }
+@keyframes ink-grow { to { transform: translate(var(--ox, 0px), var(--oy, 0px)) scale(1) rotate(var(--rot, 0deg)); } }
+@keyframes ink-back { to { opacity: 1; } }
+@keyframes fx-out { to { opacity: 0; } }
+.fx-fade { background: #0b0b0c; opacity: 0; }
+.fx-fade.in { animation: fade-in .1s linear forwards; }
+.fx-fade.out { animation: fx-out .1s linear forwards; }
+@keyframes fade-in { to { opacity: 1; } }
+
+.fx-curtains .cp { position: absolute; top: 0; bottom: 0; width: 52%; background: repeating-linear-gradient(90deg, #0e0e0f 0 14px, #2c2c2f 24px, #0e0e0f 38px);
+  box-shadow: inset 0 0 0 4px #0b0b0c; will-change: transform; }
+.fx-curtains .cl { left: 0; transform: translateX(-102%); border-right: 6px solid #5c0b0e; }
+.fx-curtains .cr { right: 0; transform: translateX(102%); border-left: 6px solid #5c0b0e; }
+.fx-curtains .cv { position: absolute; left: 0; right: 0; top: 0; height: 9%; background: #0b0b0c; border-bottom: 4px solid #2a2a2d; transform: translateY(-100%); }
+.fx-curtains.closing .cl, .fx-curtains.closing .cr { animation: cur-in .62s cubic-bezier(.45, 0, .25, 1) forwards; }
+.fx-curtains.closing .cv { animation: cur-val .3s ease-out forwards; }
+.fx-curtains.closed .cl, .fx-curtains.closed .cr { transform: none; }
+.fx-curtains.closed .cv { transform: none; }
+.fx-curtains.opening .cl { transform: none; animation: cur-out-l .62s cubic-bezier(.45, 0, .25, 1) forwards; }
+.fx-curtains.opening .cr { transform: none; animation: cur-out-r .62s cubic-bezier(.45, 0, .25, 1) forwards; }
+.fx-curtains.opening .cv { transform: none; animation: cur-val-out .62s ease-in forwards; }
+@keyframes cur-in { from { transform: translateX(var(--from)); } to { transform: none; } }
+.fx-curtains.closing .cl { --from: -102%; } .fx-curtains.closing .cr { --from: 102%; }
+@keyframes cur-out-l { to { transform: translateX(-102%); } }
+@keyframes cur-out-r { to { transform: translateX(102%); } }
+@keyframes cur-val { to { transform: none; } }
+@keyframes cur-val-out { 70% { transform: none; } to { transform: translateY(-100%); } }
+
+.fx-spot { background: radial-gradient(circle at var(--sx, 50%) var(--sy, 50%), rgba(0,0,0,0) 0, rgba(0,0,0,0) var(--sr, 90px), rgba(0,0,0,.62) calc(var(--sr, 90px) * 2.4)); opacity: 0; }
+.fx-spot.on { animation: spot-life var(--ms, 900ms) ease-in-out forwards; }
+@keyframes spot-life { 0% { opacity: 0; } 22% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+
+.fx-flash { opacity: 0; }
+.fx-flash.on { animation: flash-life .38s ease-out forwards; }
+@keyframes flash-life { 0% { opacity: 0; } 12% { opacity: .92; } 100% { opacity: 0; } }
+
+.fx-shake { animation: shake-life .42s linear; }
+@keyframes shake-life {
+  0%, 100% { transform: none; } 10% { transform: translate(-1.6%, .8%); } 25% { transform: translate(1.4%, -.9%); } 40% { transform: translate(-1.1%, -.6%) ; }
+  55% { transform: translate(.9%, .7%); } 70% { transform: translate(-.5%, .3%); } 85% { transform: translate(.3%, -.2%); }
+}
+
+.paper-reveal { animation: paper-in .46s cubic-bezier(.2, .9, .3, 1.25) both; }
+@keyframes paper-in { from { opacity: 0; transform: translateY(6%) rotate(-3deg) scale(.82); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+.paper-wipe { animation: paper-out .26s ease-in forwards; }
+@keyframes paper-out { to { opacity: 0; transform: translateX(14%) rotate(3deg) scale(.92); } }
+.fade-quick-in { animation: fade-in-el .18s linear both; }
+.fade-quick-out { animation: fx-out .18s linear forwards; }
+@keyframes fade-in-el { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- elimination ---- */
+.char.glitching { animation: glitch .6s steps(1, end); }
+@keyframes glitch {
+  0% { transform: translate(-3%, 0) skewX(8deg); opacity: 1; } 12% { transform: translate(4%, 0) skewX(-10deg); opacity: .5; }
+  24% { transform: translate(-2%, 1%) scale(1.04, .96); opacity: 1; } 36% { transform: translate(5%, -1%) skewX(12deg); opacity: .35; }
+  50% { transform: translate(-4%, 0) skewX(-6deg); opacity: .9; } 64% { transform: translate(2%, 0) scale(.96, 1.04); opacity: .4; }
+  80% { transform: translate(-1%, 0) skewX(3deg); opacity: 1; } 100% { transform: none; opacity: 1; }
+}
+.char.dead.settle { animation: dead-settle .4s ease-out both; }
+@keyframes dead-settle { from { transform: translateY(-2%) scale(1.03); } to { transform: rotate(-3deg) translateY(2%); } }
+.fx-burst { position: absolute; width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2); --ink-color: #a8121a; transform: scale(.15) rotate(var(--rot, 0deg)); opacity: 0; will-change: transform, opacity; }
+.fx-burst.on { animation: burst .75s cubic-bezier(.1, .8, .3, 1) forwards; }
+@keyframes burst { 0% { opacity: 1; transform: scale(.15) rotate(var(--rot, 0deg)); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1) rotate(var(--rot, 0deg)); } }
+.chair-in { animation: fade-in-el .35s ease-out both; }
+
+/* ---- countdown ---- */
+.cd-num { display: inline-block; animation: cd-pop .6s ease-out both; font-family: var(--font-display); }
+@keyframes cd-pop { 0% { opacity: 0; transform: scale(1.9); } 30% { opacity: 1; transform: scale(1); } 80% { opacity: 1; transform: scale(.95); } 100% { opacity: .2; transform: scale(.8); } }
+
+/* ---- endings (rendered inside the container passed by the screen) ---- */
+.end-stage { position: absolute; inset: 0; overflow: hidden; }
+.end-stage .end-bg { position: absolute; inset: 0; opacity: 0; transition: opacity .3s linear; }
+.end-stage .end-count { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 40); color: #0b0b0c; }
+.end-stage .end-count.light { color: #f2efe8; }
+.end-line { position: absolute; left: 0; right: 0; bottom: 0; height: var(--lh, 60%); display: flex; align-items: flex-end; justify-content: center; }
+.end-line .char { margin: 0 calc(var(--ov, 0) * -1px); opacity: 0; }
+.end-line .char.in { animation: end-char-in .5s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: var(--d, 0s); }
+@keyframes end-char-in { from { opacity: 0; transform: translateY(14%) scale(.9); } to { opacity: 1; transform: none; } }
+.end-ray { position: absolute; left: 50%; top: 100%; width: 140%; aspect-ratio: 1; margin-left: -70%; margin-top: -45%; opacity: 0;
+  background: radial-gradient(circle, rgba(255,255,255,.55), rgba(255,255,255,0) 62%); }
+.end-ray.on { animation: end-ray-life 2.2s ease-out forwards; }
+@keyframes end-ray-life { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: .35; } }
+.end-ink { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax; transform: scale(0); will-change: transform; }
+.end-ink.on { animation: ink-grow2 .7s cubic-bezier(.15, .75, .25, 1) forwards; }
+@keyframes ink-grow2 { to { transform: scale(1); } }
+.end-ink.fade { animation: ink-fade .5s ease-out forwards; }
+@keyframes ink-fade { from { transform: scale(1); opacity: 1; } to { transform: scale(1.1); opacity: 0; } }
+.glitch-bar { position: absolute; left: 0; right: 0; opacity: 0; will-change: transform, opacity; }
+.glitch-on .glitch-bar { animation: gbar .22s steps(1, end) infinite; animation-delay: var(--gd, 0s); }
+@keyframes gbar { 0% { opacity: 1; transform: translateX(-6%); } 33% { opacity: 0; } 66% { opacity: 1; transform: translateX(8%); } 100% { opacity: 0; } }
+.end-stage.spy-shake { animation: shake-life .5s linear 2; }
+.end-faces { position: absolute; inset: 0; }
+.end-face { position: absolute; width: calc(var(--u) * 26); opacity: 0; transform: scale(.6); }
+.end-face.on { animation: face-pop .35s ease-out forwards; }
+@keyframes face-pop { to { opacity: .95; transform: scale(1) rotate(var(--r, 0deg)); } }
+.end-faces.gone { animation: fx-out .5s ease-in forwards; }
+.end-grin .char { opacity: 0; }
+.end-grin .char.in { animation: grin-in .6s ease-out forwards; }
+@keyframes grin-in { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
+.end-grin .char.morph { animation: morph .7s steps(1, end) forwards; }
+@keyframes morph { 0% { transform: translateX(-3%) skewX(6deg); } 20% { transform: translateX(3%) skewX(-8deg) scale(1.05); } 40% { transform: scale(.98); } 60% { transform: translateX(-2%) skewX(5deg) scale(1.06); } 100% { transform: scale(1.08); } }
+.end-grin .char.shiver { animation: shiver .12s linear infinite; }
+@keyframes shiver { 0%, 100% { transform: scale(1.08) translateX(0); } 50% { transform: scale(1.08) translateX(.8%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .char.idle, .char.enter, .char.enter::before, .theater[data-dark="3"] .cone, .rot-none { animation: none !important; }
+  .char.enter { opacity: 1; }
+  .fx-ink .ink-blob { display: none; }
+  .paper-reveal, .paper-wipe { animation-duration: .15s !important; }
+  .paper-reveal { animation-name: fade-in-el !important; }
+  .paper-wipe { animation-name: fx-out !important; }
+  .fx-shake, .char.glitching, .end-stage.spy-shake, .glitch-on .glitch-bar { animation: none !important; }
+  .cd-num { animation: fade-in-el .15s linear both !important; }
+  .end-line .char.in, .end-grin .char.in { animation: fade-in-el .15s linear both !important; }
+}
