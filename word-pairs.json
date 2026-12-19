@@ -1,0 +1,959 @@
+{
+ "version": 1,
+ "pairs": [
+  {
+   "id": "e001",
+   "difficulty": "easy",
+   "a": "Đại dương",
+   "b": "Biển"
+  },
+  {
+   "id": "e002",
+   "difficulty": "easy",
+   "a": "Mèo",
+   "b": "Hổ"
+  },
+  {
+   "id": "e003",
+   "difficulty": "easy",
+   "a": "Bác sĩ",
+   "b": "Y tá"
+  },
+  {
+   "id": "e004",
+   "difficulty": "easy",
+   "a": "Máy bay",
+   "b": "Trực thăng"
+  },
+  {
+   "id": "e005",
+   "difficulty": "easy",
+   "a": "Cà phê",
+   "b": "Trà"
+  },
+  {
+   "id": "e006",
+   "difficulty": "easy",
+   "a": "Chó",
+   "b": "Sói"
+  },
+  {
+   "id": "e007",
+   "difficulty": "easy",
+   "a": "Sữa",
+   "b": "Kem"
+  },
+  {
+   "id": "e008",
+   "difficulty": "easy",
+   "a": "Bánh mì",
+   "b": "Bánh bao"
+  },
+  {
+   "id": "e009",
+   "difficulty": "easy",
+   "a": "Xe đạp",
+   "b": "Xe máy"
+  },
+  {
+   "id": "e010",
+   "difficulty": "easy",
+   "a": "Mưa",
+   "b": "Tuyết"
+  },
+  {
+   "id": "e011",
+   "difficulty": "easy",
+   "a": "Mặt trời",
+   "b": "Mặt trăng"
+  },
+  {
+   "id": "e012",
+   "difficulty": "easy",
+   "a": "Gà",
+   "b": "Vịt"
+  },
+  {
+   "id": "e013",
+   "difficulty": "easy",
+   "a": "Cá",
+   "b": "Tôm"
+  },
+  {
+   "id": "e014",
+   "difficulty": "easy",
+   "a": "Táo",
+   "b": "Lê"
+  },
+  {
+   "id": "e015",
+   "difficulty": "easy",
+   "a": "Cam",
+   "b": "Quýt"
+  },
+  {
+   "id": "e016",
+   "difficulty": "easy",
+   "a": "Dưa hấu",
+   "b": "Dưa gang"
+  },
+  {
+   "id": "e017",
+   "difficulty": "easy",
+   "a": "Áo",
+   "b": "Quần"
+  },
+  {
+   "id": "e018",
+   "difficulty": "easy",
+   "a": "Giày",
+   "b": "Dép"
+  },
+  {
+   "id": "e019",
+   "difficulty": "easy",
+   "a": "Bàn",
+   "b": "Ghế"
+  },
+  {
+   "id": "e020",
+   "difficulty": "easy",
+   "a": "Sách",
+   "b": "Vở"
+  },
+  {
+   "id": "e021",
+   "difficulty": "easy",
+   "a": "Bút chì",
+   "b": "Bút bi"
+  },
+  {
+   "id": "e022",
+   "difficulty": "easy",
+   "a": "Trường học",
+   "b": "Bệnh viện"
+  },
+  {
+   "id": "e023",
+   "difficulty": "easy",
+   "a": "Giáo viên",
+   "b": "Học sinh"
+  },
+  {
+   "id": "e024",
+   "difficulty": "easy",
+   "a": "Ô tô",
+   "b": "Xe buýt"
+  },
+  {
+   "id": "e025",
+   "difficulty": "easy",
+   "a": "Tàu hỏa",
+   "b": "Tàu thủy"
+  },
+  {
+   "id": "e026",
+   "difficulty": "easy",
+   "a": "Cơm",
+   "b": "Phở"
+  },
+  {
+   "id": "e027",
+   "difficulty": "easy",
+   "a": "Bia",
+   "b": "Rượu"
+  },
+  {
+   "id": "e028",
+   "difficulty": "easy",
+   "a": "Nước ngọt",
+   "b": "Nước ép"
+  },
+  {
+   "id": "e029",
+   "difficulty": "easy",
+   "a": "Chuối",
+   "b": "Xoài"
+  },
+  {
+   "id": "e030",
+   "difficulty": "easy",
+   "a": "Hoa hồng",
+   "b": "Hoa sen"
+  },
+  {
+   "id": "e031",
+   "difficulty": "easy",
+   "a": "Cây",
+   "b": "Cỏ"
+  },
+  {
+   "id": "e032",
+   "difficulty": "easy",
+   "a": "Sông",
+   "b": "Hồ"
+  },
+  {
+   "id": "e033",
+   "difficulty": "easy",
+   "a": "Núi",
+   "b": "Đồi"
+  },
+  {
+   "id": "e034",
+   "difficulty": "easy",
+   "a": "Điện thoại",
+   "b": "Máy tính"
+  },
+  {
+   "id": "e035",
+   "difficulty": "easy",
+   "a": "Tivi",
+   "b": "Radio"
+  },
+  {
+   "id": "e036",
+   "difficulty": "easy",
+   "a": "Gương",
+   "b": "Kính"
+  },
+  {
+   "id": "e037",
+   "difficulty": "easy",
+   "a": "Đèn",
+   "b": "Nến"
+  },
+  {
+   "id": "e038",
+   "difficulty": "easy",
+   "a": "Mũ",
+   "b": "Nón"
+  },
+  {
+   "id": "e039",
+   "difficulty": "easy",
+   "a": "Kem đánh răng",
+   "b": "Xà phòng"
+  },
+  {
+   "id": "e040",
+   "difficulty": "easy",
+   "a": "Ví",
+   "b": "Túi xách"
+  },
+  {
+   "id": "e041",
+   "difficulty": "easy",
+   "a": "Bếp",
+   "b": "Lò nướng"
+  },
+  {
+   "id": "e042",
+   "difficulty": "easy",
+   "a": "Thìa",
+   "b": "Đũa"
+  },
+  {
+   "id": "e043",
+   "difficulty": "easy",
+   "a": "Dao",
+   "b": "Kéo"
+  },
+  {
+   "id": "e044",
+   "difficulty": "easy",
+   "a": "Heo",
+   "b": "Bò"
+  },
+  {
+   "id": "e045",
+   "difficulty": "easy",
+   "a": "Ngựa",
+   "b": "Lừa"
+  },
+  {
+   "id": "e046",
+   "difficulty": "easy",
+   "a": "Thỏ",
+   "b": "Chuột"
+  },
+  {
+   "id": "e047",
+   "difficulty": "easy",
+   "a": "Bướm",
+   "b": "Ong"
+  },
+  {
+   "id": "e048",
+   "difficulty": "easy",
+   "a": "Rừng",
+   "b": "Vườn"
+  },
+  {
+   "id": "e049",
+   "difficulty": "easy",
+   "a": "Bãi biển",
+   "b": "Hồ bơi"
+  },
+  {
+   "id": "e050",
+   "difficulty": "easy",
+   "a": "Chợ",
+   "b": "Siêu thị"
+  },
+  {
+   "id": "m001",
+   "difficulty": "medium",
+   "a": "Cảnh sát",
+   "b": "Bảo vệ"
+  },
+  {
+   "id": "m002",
+   "difficulty": "medium",
+   "a": "Đầu bếp",
+   "b": "Phục vụ"
+  },
+  {
+   "id": "m003",
+   "difficulty": "medium",
+   "a": "Ca sĩ",
+   "b": "Diễn viên"
+  },
+  {
+   "id": "m004",
+   "difficulty": "medium",
+   "a": "Họa sĩ",
+   "b": "Nhiếp ảnh gia"
+  },
+  {
+   "id": "m005",
+   "difficulty": "medium",
+   "a": "Nhà văn",
+   "b": "Nhà báo"
+  },
+  {
+   "id": "m006",
+   "difficulty": "medium",
+   "a": "Luật sư",
+   "b": "Thẩm phán"
+  },
+  {
+   "id": "m007",
+   "difficulty": "medium",
+   "a": "Kỹ sư",
+   "b": "Kiến trúc sư"
+  },
+  {
+   "id": "m008",
+   "difficulty": "medium",
+   "a": "Giám đốc",
+   "b": "Thư ký"
+  },
+  {
+   "id": "m009",
+   "difficulty": "medium",
+   "a": "Nông dân",
+   "b": "Ngư dân"
+  },
+  {
+   "id": "m010",
+   "difficulty": "medium",
+   "a": "Phi công",
+   "b": "Tài xế"
+  },
+  {
+   "id": "m011",
+   "difficulty": "medium",
+   "a": "Cửa hàng tiện lợi",
+   "b": "Tiệm tạp hóa"
+  },
+  {
+   "id": "m012",
+   "difficulty": "medium",
+   "a": "Khách sạn",
+   "b": "Nhà nghỉ"
+  },
+  {
+   "id": "m013",
+   "difficulty": "medium",
+   "a": "Thư viện",
+   "b": "Hiệu sách"
+  },
+  {
+   "id": "m014",
+   "difficulty": "medium",
+   "a": "Rạp chiếu phim",
+   "b": "Nhà hát"
+  },
+  {
+   "id": "m015",
+   "difficulty": "medium",
+   "a": "Sân bay",
+   "b": "Bến xe"
+  },
+  {
+   "id": "m016",
+   "difficulty": "medium",
+   "a": "Công viên",
+   "b": "Vườn thú"
+  },
+  {
+   "id": "m017",
+   "difficulty": "medium",
+   "a": "Bóng đá",
+   "b": "Bóng rổ"
+  },
+  {
+   "id": "m018",
+   "difficulty": "medium",
+   "a": "Cầu lông",
+   "b": "Quần vợt"
+  },
+  {
+   "id": "m019",
+   "difficulty": "medium",
+   "a": "Bơi lội",
+   "b": "Lặn"
+  },
+  {
+   "id": "m020",
+   "difficulty": "medium",
+   "a": "Chạy bộ",
+   "b": "Đi bộ"
+  },
+  {
+   "id": "m021",
+   "difficulty": "medium",
+   "a": "Piano",
+   "b": "Guitar"
+  },
+  {
+   "id": "m022",
+   "difficulty": "medium",
+   "a": "Violin",
+   "b": "Cello"
+  },
+  {
+   "id": "m023",
+   "difficulty": "medium",
+   "a": "Bài hát",
+   "b": "Bản nhạc"
+  },
+  {
+   "id": "m024",
+   "difficulty": "medium",
+   "a": "Phim",
+   "b": "Kịch"
+  },
+  {
+   "id": "m025",
+   "difficulty": "medium",
+   "a": "Tiểu thuyết",
+   "b": "Truyện tranh"
+  },
+  {
+   "id": "m026",
+   "difficulty": "medium",
+   "a": "Báo",
+   "b": "Tạp chí"
+  },
+  {
+   "id": "m027",
+   "difficulty": "medium",
+   "a": "Email",
+   "b": "Tin nhắn"
+  },
+  {
+   "id": "m028",
+   "difficulty": "medium",
+   "a": "Facebook",
+   "b": "Instagram"
+  },
+  {
+   "id": "m029",
+   "difficulty": "medium",
+   "a": "Laptop",
+   "b": "Máy tính bảng"
+  },
+  {
+   "id": "m030",
+   "difficulty": "medium",
+   "a": "Tai nghe",
+   "b": "Loa"
+  },
+  {
+   "id": "m031",
+   "difficulty": "medium",
+   "a": "Máy ảnh",
+   "b": "Máy quay"
+  },
+  {
+   "id": "m032",
+   "difficulty": "medium",
+   "a": "Đồng hồ",
+   "b": "Vòng tay"
+  },
+  {
+   "id": "m033",
+   "difficulty": "medium",
+   "a": "Nhẫn",
+   "b": "Dây chuyền"
+  },
+  {
+   "id": "m034",
+   "difficulty": "medium",
+   "a": "Son môi",
+   "b": "Kem dưỡng da"
+  },
+  {
+   "id": "m035",
+   "difficulty": "medium",
+   "a": "Sô cô la",
+   "b": "Kẹo"
+  },
+  {
+   "id": "m036",
+   "difficulty": "medium",
+   "a": "Bánh kem",
+   "b": "Bánh quy"
+  },
+  {
+   "id": "m037",
+   "difficulty": "medium",
+   "a": "Pizza",
+   "b": "Hamburger"
+  },
+  {
+   "id": "m038",
+   "difficulty": "medium",
+   "a": "Sushi",
+   "b": "Sashimi"
+  },
+  {
+   "id": "m039",
+   "difficulty": "medium",
+   "a": "Mì tôm",
+   "b": "Bún"
+  },
+  {
+   "id": "m040",
+   "difficulty": "medium",
+   "a": "Cháo",
+   "b": "Súp"
+  },
+  {
+   "id": "m041",
+   "difficulty": "medium",
+   "a": "Trà sữa",
+   "b": "Sinh tố"
+  },
+  {
+   "id": "m042",
+   "difficulty": "medium",
+   "a": "Rượu vang",
+   "b": "Champagne"
+  },
+  {
+   "id": "m043",
+   "difficulty": "medium",
+   "a": "Lửa",
+   "b": "Khói"
+  },
+  {
+   "id": "m044",
+   "difficulty": "medium",
+   "a": "Gió",
+   "b": "Bão"
+  },
+  {
+   "id": "m045",
+   "difficulty": "medium",
+   "a": "Sấm",
+   "b": "Chớp"
+  },
+  {
+   "id": "m046",
+   "difficulty": "medium",
+   "a": "Núi lửa",
+   "b": "Động đất"
+  },
+  {
+   "id": "m047",
+   "difficulty": "medium",
+   "a": "Sa mạc",
+   "b": "Thảo nguyên"
+  },
+  {
+   "id": "m048",
+   "difficulty": "medium",
+   "a": "Đảo",
+   "b": "Bán đảo"
+  },
+  {
+   "id": "m049",
+   "difficulty": "medium",
+   "a": "Hoàng hôn",
+   "b": "Bình minh"
+  },
+  {
+   "id": "m050",
+   "difficulty": "medium",
+   "a": "Lễ cưới",
+   "b": "Tiệc sinh nhật"
+  },
+  {
+   "id": "m051",
+   "difficulty": "medium",
+   "a": "Tết",
+   "b": "Trung thu"
+  },
+  {
+   "id": "m052",
+   "difficulty": "medium",
+   "a": "Cá mập",
+   "b": "Cá voi"
+  },
+  {
+   "id": "m053",
+   "difficulty": "medium",
+   "a": "Cá sấu",
+   "b": "Rắn"
+  },
+  {
+   "id": "m054",
+   "difficulty": "medium",
+   "a": "Đại bàng",
+   "b": "Cú mèo"
+  },
+  {
+   "id": "m055",
+   "difficulty": "medium",
+   "a": "Voi",
+   "b": "Tê giác"
+  },
+  {
+   "id": "m056",
+   "difficulty": "medium",
+   "a": "Sư tử",
+   "b": "Linh cẩu"
+  },
+  {
+   "id": "m057",
+   "difficulty": "medium",
+   "a": "Khỉ",
+   "b": "Tinh tinh"
+  },
+  {
+   "id": "h001",
+   "difficulty": "hard",
+   "a": "Lười biếng",
+   "b": "Nhàn rỗi"
+  },
+  {
+   "id": "h002",
+   "difficulty": "hard",
+   "a": "Dũng cảm",
+   "b": "Liều lĩnh"
+  },
+  {
+   "id": "h003",
+   "difficulty": "hard",
+   "a": "Tiết kiệm",
+   "b": "Keo kiệt"
+  },
+  {
+   "id": "h004",
+   "difficulty": "hard",
+   "a": "Tự tin",
+   "b": "Kiêu ngạo"
+  },
+  {
+   "id": "h005",
+   "difficulty": "hard",
+   "a": "Cô đơn",
+   "b": "Buồn chán"
+  },
+  {
+   "id": "h006",
+   "difficulty": "hard",
+   "a": "Giận dữ",
+   "b": "Căm ghét"
+  },
+  {
+   "id": "h007",
+   "difficulty": "hard",
+   "a": "Nhớ nhung",
+   "b": "Thương hại"
+  },
+  {
+   "id": "h008",
+   "difficulty": "hard",
+   "a": "Sợ hãi",
+   "b": "Lo lắng"
+  },
+  {
+   "id": "h009",
+   "difficulty": "hard",
+   "a": "Hạnh phúc",
+   "b": "Mãn nguyện"
+  },
+  {
+   "id": "h010",
+   "difficulty": "hard",
+   "a": "Hy vọng",
+   "b": "Mơ ước"
+  },
+  {
+   "id": "h011",
+   "difficulty": "hard",
+   "a": "Bí mật",
+   "b": "Bí ẩn"
+  },
+  {
+   "id": "h012",
+   "difficulty": "hard",
+   "a": "Nói dối",
+   "b": "Lừa đảo"
+  },
+  {
+   "id": "h013",
+   "difficulty": "hard",
+   "a": "Công bằng",
+   "b": "Bình đẳng"
+  },
+  {
+   "id": "h014",
+   "difficulty": "hard",
+   "a": "Tự do",
+   "b": "Độc lập"
+  },
+  {
+   "id": "h015",
+   "difficulty": "hard",
+   "a": "Hòa bình",
+   "b": "Im lặng"
+  },
+  {
+   "id": "h016",
+   "difficulty": "hard",
+   "a": "Quyền lực",
+   "b": "Uy tín"
+  },
+  {
+   "id": "h017",
+   "difficulty": "hard",
+   "a": "Ký ức",
+   "b": "Giấc mơ"
+  },
+  {
+   "id": "h018",
+   "difficulty": "hard",
+   "a": "Thành công",
+   "b": "May mắn"
+  },
+  {
+   "id": "h019",
+   "difficulty": "hard",
+   "a": "Tình yêu",
+   "b": "Tình bạn"
+  },
+  {
+   "id": "h020",
+   "difficulty": "hard",
+   "a": "Gia đình",
+   "b": "Họ hàng"
+  },
+  {
+   "id": "h021",
+   "difficulty": "hard",
+   "a": "Phản bội",
+   "b": "Từ bỏ"
+  },
+  {
+   "id": "h022",
+   "difficulty": "hard",
+   "a": "Tha thứ",
+   "b": "Quên đi"
+  },
+  {
+   "id": "h023",
+   "difficulty": "hard",
+   "a": "Trách nhiệm",
+   "b": "Nghĩa vụ"
+  },
+  {
+   "id": "h024",
+   "difficulty": "hard",
+   "a": "Kỷ luật",
+   "b": "Trừng phạt"
+  },
+  {
+   "id": "h025",
+   "difficulty": "hard",
+   "a": "Văn hóa",
+   "b": "Truyền thống"
+  },
+  {
+   "id": "h026",
+   "difficulty": "hard",
+   "a": "Lịch sử",
+   "b": "Truyền thuyết"
+  },
+  {
+   "id": "h027",
+   "difficulty": "hard",
+   "a": "Khoa học",
+   "b": "Công nghệ"
+  },
+  {
+   "id": "h028",
+   "difficulty": "hard",
+   "a": "Triết học",
+   "b": "Tôn giáo"
+  },
+  {
+   "id": "h029",
+   "difficulty": "hard",
+   "a": "Nghệ thuật",
+   "b": "Thủ công"
+  },
+  {
+   "id": "h030",
+   "difficulty": "hard",
+   "a": "Âm nhạc",
+   "b": "Tiếng ồn"
+  },
+  {
+   "id": "h031",
+   "difficulty": "hard",
+   "a": "Thời gian",
+   "b": "Tuổi tác"
+  },
+  {
+   "id": "h032",
+   "difficulty": "hard",
+   "a": "Đám mây",
+   "b": "Sương mù"
+  },
+  {
+   "id": "h033",
+   "difficulty": "hard",
+   "a": "Ánh sáng",
+   "b": "Bóng tối"
+  },
+  {
+   "id": "h034",
+   "difficulty": "hard",
+   "a": "Phép thuật",
+   "b": "Ảo thuật"
+  },
+  {
+   "id": "h035",
+   "difficulty": "hard",
+   "a": "Bóng ma",
+   "b": "Linh hồn"
+  },
+  {
+   "id": "h036",
+   "difficulty": "hard",
+   "a": "Ác mộng",
+   "b": "Mất ngủ"
+  },
+  {
+   "id": "h037",
+   "difficulty": "hard",
+   "a": "Mặt nạ",
+   "b": "Hóa trang"
+  },
+  {
+   "id": "h038",
+   "difficulty": "hard",
+   "a": "Sân khấu",
+   "b": "Màn ảnh"
+  },
+  {
+   "id": "h039",
+   "difficulty": "hard",
+   "a": "Nhà phê bình",
+   "b": "Khán giả"
+  },
+  {
+   "id": "h040",
+   "difficulty": "hard",
+   "a": "Thám tử",
+   "b": "Gián điệp"
+  },
+  {
+   "id": "h041",
+   "difficulty": "hard",
+   "a": "Tội phạm",
+   "b": "Nghi phạm"
+  },
+  {
+   "id": "h042",
+   "difficulty": "hard",
+   "a": "Nhân chứng",
+   "b": "Nạn nhân"
+  },
+  {
+   "id": "h043",
+   "difficulty": "hard",
+   "a": "Phán xét",
+   "b": "Định kiến"
+  },
+  {
+   "id": "h044",
+   "difficulty": "hard",
+   "a": "Chiến tranh",
+   "b": "Cách mạng"
+  },
+  {
+   "id": "h045",
+   "difficulty": "hard",
+   "a": "Biên giới",
+   "b": "Ranh giới"
+  },
+  {
+   "id": "h046",
+   "difficulty": "hard",
+   "a": "Đế chế",
+   "b": "Vương quốc"
+  },
+  {
+   "id": "h047",
+   "difficulty": "hard",
+   "a": "Thương mại",
+   "b": "Đầu tư"
+  },
+  {
+   "id": "h048",
+   "difficulty": "hard",
+   "a": "Lạm phát",
+   "b": "Suy thoái"
+  },
+  {
+   "id": "h049",
+   "difficulty": "hard",
+   "a": "Mê tín",
+   "b": "Tín ngưỡng"
+  },
+  {
+   "id": "h050",
+   "difficulty": "hard",
+   "a": "Kiên nhẫn",
+   "b": "Cam chịu"
+  },
+  {
+   "id": "h051",
+   "difficulty": "hard",
+   "a": "Khiêm tốn",
+   "b": "Tự ti"
+  },
+  {
+   "id": "h052",
+   "difficulty": "hard",
+   "a": "Đam mê",
+   "b": "Nghiện"
+  }
+ ]
+}

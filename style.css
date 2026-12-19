@@ -1,0 +1,98 @@
+/* style.css — LEAD. Tokens, layout, orientation guard, base controls. art.css (loaded after) may restyle .btn/.paper/.toast. */
+:root {
+  --ink: #0b0b0c;
+  --paper: #d9d4c7;
+  --paper-dark: #b8b2a3;
+  --white: #f2efe8;
+  --gray-1: #2a2a2c;
+  --gray-2: #4a4a4d;
+  --gray-3: #7d7d80;
+  --gray-4: #b5b5b8;
+  --blood: #8f1010;
+  --blood-bright: #c4161c;
+  --font-display: 'Pangolin', 'Patrick Hand', 'Comic Sans MS', 'Segoe Print', cursive;
+  --font-body: 'Patrick Hand', 'Pangolin', 'Comic Sans MS', system-ui, sans-serif;
+  /* 1u = 1% of the height of the largest 16:9 box that fits the viewport */
+  --u: min(1vh, 0.5625vw);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--ink); overflow: hidden; overscroll-behavior: none; }
+body {
+  font-family: var(--font-body); color: var(--white); font-size: calc(var(--u) * 4.2);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+  position: fixed; inset: 0; width: 100%;
+}
+input, textarea { -webkit-user-select: text; user-select: text; font-family: inherit; }
+
+#app { position: fixed; inset: 0; overflow: hidden; background: var(--ink); }
+#screen-root, #fx-layer { position: absolute; inset: 0; }
+#fx-layer { pointer-events: none; z-index: 50; }
+#screen-root { z-index: 1; }
+
+.screen {
+  position: absolute; inset: 0; overflow: hidden;
+  padding: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+}
+
+#credit {
+  position: absolute; z-index: 60; pointer-events: none;
+  top: calc(var(--safe-t) + 1.2 * var(--u)); left: calc(var(--safe-l) + 2 * var(--u));
+  font-family: var(--font-display); font-size: calc(var(--u) * 3); color: var(--white); opacity: .85;
+  text-shadow: 0 1px 3px #000, 0 0 6px #000;
+}
+#mute-btn {
+  position: absolute; z-index: 60; left: calc(var(--safe-l) + 1.5 * var(--u)); bottom: calc(var(--safe-b) + 1.5 * var(--u));
+  width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gray-2);
+  background: rgba(11,11,12,.7); color: var(--white); font-size: 20px; line-height: 1; cursor: pointer; padding: 0;
+}
+#toast {
+  position: absolute; z-index: 70; left: 50%; bottom: calc(var(--safe-b) + 6 * var(--u)); transform: translate(-50%, 20px);
+  background: var(--paper); color: var(--ink); border: 3px solid var(--ink); padding: .5em 1.1em;
+  font-family: var(--font-display); font-size: calc(var(--u) * 4); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- base controls ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 44px; min-width: 44px; padding: .35em 1.2em; cursor: pointer;
+  font-family: var(--font-display); font-size: calc(var(--u) * 5); color: var(--ink);
+  background: var(--paper); border: calc(var(--u) * .6) solid var(--ink);
+  border-radius: 6px 14px 8px 12px / 12px 6px 14px 8px; box-shadow: 3px 4px 0 rgba(0,0,0,.65);
+  transition: transform .08s, box-shadow .08s, filter .15s;
+}
+.btn:active:not([disabled]) { transform: translate(2px, 3px); box-shadow: 1px 1px 0 rgba(0,0,0,.65); }
+.btn--primary { background: var(--white); }
+.btn--small { font-size: calc(var(--u) * 3.6); padding: .2em .8em; }
+.btn[disabled], .btn[aria-disabled="true"] { filter: grayscale(1) brightness(.6); cursor: not-allowed; }
+.paper {
+  background: var(--paper); color: var(--ink); border: calc(var(--u) * .6) solid var(--ink);
+  border-radius: 6px 14px 8px 12px / 12px 6px 14px 8px; box-shadow: 4px 5px 0 rgba(0,0,0,.6); padding: .6em 1em;
+}
+.badge { display: inline-block; font-size: .55em; padding: .05em .5em; border: 2px solid currentColor; border-radius: 99px; transform: rotate(-4deg); color: var(--blood); background: var(--white); }
+.row { display: flex; flex-direction: row; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.center { display: flex; align-items: center; justify-content: center; }
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+
+/* ---- portrait guard: hide ALL game content (also protects private info) ---- */
+#rotate-overlay {
+  display: none; position: fixed; inset: 0; z-index: 9999; background: var(--ink); color: var(--white);
+  align-items: center; justify-content: center; flex-direction: column; text-align: center; font-family: var(--font-display);
+}
+#rotate-overlay .rotate-icon { font-size: 18vw; line-height: 1; animation: rot-spin 2.4s ease-in-out infinite; }
+#rotate-overlay p { margin: .3em 0 0; font-size: 6vw; }
+#rotate-overlay .rotate-en { font-size: 4vw; opacity: .7; }
+@keyframes rot-spin { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) {
+  #rotate-overlay { display: flex; }
+  #app { visibility: hidden; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { #rotate-overlay .rotate-icon { animation: none; } }

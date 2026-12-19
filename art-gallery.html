@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art gallery</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../css/art.css"><link rel="stylesheet" href="../css/animations.css">
+<style>
+ html, body { overflow: auto; position: static; height: auto; background: #1a1a1a; }
+ body { padding: 12px; font-size: 14px; user-select: auto; }
+ #app { position: relative; inset: auto; height: 0; overflow: visible; }
+ #fx-layer { position: fixed; inset: 0; }
+ h2 { font-family: var(--font-display); margin: 18px 0 6px; font-weight: normal; }
+ .row2 { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+ .cell { text-align: center; font-size: 11px; color: #aaa; }
+ .cell .char { height: 190px; } .cell .mask { width: 140px; }
+ .th { position: relative; isolation: isolate; width: 320px; height: 180px; border: 1px solid #444; overflow: hidden; }
+ .th .screen { position: absolute; inset: 0; } .th .char { position: absolute; bottom: 0; height: 60%; left: 40%; }
+ #bar button { margin: 3px; min-height: 40px; }
+ #stage { position: relative; width: min(100%, 844px); height: 390px; border: 1px solid #555; background: #222; overflow: hidden; }
+ #stage .screen { position: absolute; inset: 0; }
+ body.solo > *:not(#stage):not(#log):not(#app):not(#svg-defs):not(script) { display: none; } body.solo { padding: 0; overflow: hidden; }
+ body.solo #stage { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+ body.solo #bar { display: block !important; position: fixed; left: 0; top: 0; opacity: 0; pointer-events: none; z-index: -1; }
+ #log { z-index: 9; position: relative; font: 12px monospace; color: #8f8; white-space: pre-wrap; }
+</style></head><body>
+<div id="app"><div id="screen-root"></div><div id="fx-layer"></div></div>
+<svg id="svg-defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<h2>Masks</h2><div class="row2" id="masks"></div>
+<h2>Characters (faction)</h2><div class="row2" id="chars"></div>
+<h2>Neutral variants 0-9</h2><div class="row2" id="neutral"></div>
+<h2>Chair / dead / ink</h2><div class="row2" id="misc"></div>
+<h2>Theater darkness 0-3</h2><div class="row2" id="theaters"></div>
+<h2>Animations</h2>
+<div id="bar"></div>
+<div id="stage"><div id="stage-inner" class="screen"></div></div>
+<div id="log"></div>
+<script src="../js/config.js"></script><script src="../js/strings.js"></script><script src="../js/art.js"></script><script src="../js/animations.js"></script>
+<script>
+var A = SKCC.Art, N = SKCC.Anim, $ = function (i) { return document.getElementById(i); };
+$('svg-defs').innerHTML = A.defs();
+function cell(h, label) { return '<div class="cell">' + h + '<div>' + label + '</div></div>'; }
+$('masks').innerHTML = ['innocent', 'spy', 'outcast', 'neutral'].map(function (k) { return cell(A.mask(k), k); }).join('') + cell(A.mask('outcast', { expression: 'grin' }), 'outcast grin');
+$('chars').innerHTML = ['innocent', 'spy', 'outcast', 'neutral'].map(function (k) { return cell(A.character(k), k); }).join('') + cell(A.character('outcast', { expression: 'grin' }), 'outcast grin');
+var nv = ''; for (var i = 0; i < 10; i++) nv += cell(A.character('neutral', { variant: i }), 'v' + i); $('neutral').innerHTML = nv;
+$('misc').innerHTML = cell(A.emptyChair(), 'chair') + cell(A.character('spy', { dead: true }), 'dead spy') +
+  cell('<div style="width:150px;height:150px;background:#ddd">' + A.inkSplash(1) + '</div>', 'ink 1') + cell('<div style="width:150px;height:150px;background:#ddd;--ink-color:#a8121a">' + A.inkSplash(5) + '</div>', 'ink 5 red');
+var th = ''; for (i = 0; i < 4; i++) th += '<div class="cell"><div class="th">' + A.theater({ darkness: i }) + '<div class="screen">' + A.character('neutral', { variant: i }).replace('char ', 'char idle ') + '</div></div>darkness ' + i + '</div>'; $('theaters').innerHTML = th;
+// ---- animation harness
+var inner = $('stage-inner'), log = $('log');
+function resetStage() {
+  inner.innerHTML = A.theater({ darkness: 1 }) + '<div id="slots" style="position:absolute;left:0;right:0;bottom:8%;height:60%;display:flex;justify-content:center;gap:2%"></div>' +
+    '<div id="card" class="paper" style="position:absolute;left:34%;top:8%;width:32%;text-align:center;font-size:28px">Đại dương</div><div id="cd" style="position:absolute;left:5%;top:5%;font-size:60px"></div><div id="endc" style="position:absolute;inset:0;z-index:5"></div>';
+  var h = ''; for (var k = 0; k < 4; k++) h += '<div class="slot" style="height:100%">' + A.character('neutral', { variant: k * 2 }).replace('char ', 'char idle enter ').replace('class="char', 'style="--d:' + (k * .15) + 's" class="char') + '</div>';
+  $('slots').innerHTML = h;
+}
+function run(name, fn) { var b = document.createElement('button'); b.className = 'btn btn--small'; b.textContent = name; b.onclick = function () {
+  var t = performance.now(); log.textContent = name + ' ...';
+  Promise.resolve().then(fn).then(function () { log.textContent = name + ' resolved in ' + Math.round(performance.now() - t) + 'ms'; window.__last = name + ':' + Math.round(performance.now() - t); }); };
+  $('bar').appendChild(b); }
+if (location.hash === '#solo') document.body.classList.add('solo');
+resetStage();
+run('reset', function () { resetStage(); });
+run('inkWipe', function () { return N.inkWipe(function () { log.textContent += ' covered@' + 'x'; return new Promise(function (r) { setTimeout(r, 100); }); }); });
+run('curtainsClose', N.curtainsClose); run('curtainsOpen', N.curtainsOpen);
+run('spotlight', function () { return N.spotlight($('card'), { ms: 900 }); });
+run('shake', function () { return N.shake($('stage')); }); run('flash', function () { return N.flash('#fff'); }); run('flash red', function () { return N.flash('#8f1010'); });
+run('paperReveal', function () { return N.paperReveal($('card')); }); run('paperWipe', function () { return N.paperWipe($('card')); });
+run('eliminate (spy)', function () { return N.eliminate($('slots').children[1], { role: 'spy' }); });
+run('eliminate (hidden)', function () { return N.eliminate($('slots').children[2], { role: null }); });
+run('emptyChair', function () { return N.emptyChair($('slots').children[1]); });
+run('countdown', function () { return N.countdown($('cd'), 3); });
+['innocent', 'spy', 'outcast'].forEach(function (t) { run('ending ' + t, function () { return N.ending(t, $('endc'), { players: [
+  { id: 'p1', name: 'A', seat: 0, role: 'innocent', alive: true }, { id: 'p2', name: 'B', seat: 1, role: 'innocent', alive: true }, { id: 'p3', name: 'C', seat: 2, role: 'innocent', alive: false },
+  { id: 'p4', name: 'D', seat: 3, role: 'spy', alive: true }, { id: 'p5', name: 'E', seat: 4, role: 'spy', alive: true }, { id: 'p6', name: 'F', seat: 5, role: 'outcast', alive: true }] }); }); });
+</script></body></html>
